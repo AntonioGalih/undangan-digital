@@ -30,6 +30,14 @@ export interface BankAccount {
 
 export interface LoveStory extends LoveStoryMilestone { }
 
+export interface ThemeCustomization {
+  primaryColor?: string;
+  secondaryColor?: string;
+  accentColor?: string;
+  fontFamily?: string;
+  backgroundColor?: string;
+}
+
 export interface InvitationSettings {
   id?: string;
   userId?: string;
@@ -37,6 +45,7 @@ export interface InvitationSettings {
   // Basic Info
   eventName: string;
   selectedThemeId: string; // theme_id in DB
+  themeCustomization?: ThemeCustomization; // NEW: Custom theme colors
   openingQuote?: string;
   closingMessage?: string;
 

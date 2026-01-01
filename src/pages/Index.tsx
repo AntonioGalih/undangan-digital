@@ -162,9 +162,16 @@ const Index = () => {
     setSelectedThemeId(id);
     const newSettings = { ...settings, selectedThemeId: id };
     setSettings(newSettings);
-    // Auto save theme selection if we have an invitation created?
-    // For now, let user save manually in Settings tab or we simple save it
-    // But handleSaveSettings expects full object and triggers DB update
+    // Auto save theme selection
+    if (user) {
+      handleSaveSettings(newSettings);
+    }
+  };
+
+  const handleCustomizationChange = (customization: any) => {
+    const newSettings = { ...settings, themeCustomization: customization };
+    setSettings(newSettings);
+    // Auto save customization
     if (user) {
       handleSaveSettings(newSettings);
     }
@@ -214,6 +221,8 @@ const Index = () => {
             themes={dbThemes.length > 0 ? dbThemes : mockThemes}
             selectedThemeId={selectedThemeId}
             onSelectTheme={handleSelectTheme}
+            themeCustomization={settings.themeCustomization}
+            onCustomizationChange={handleCustomizationChange}
           />
         );
       case 'users':

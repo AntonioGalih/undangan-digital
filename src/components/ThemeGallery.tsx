@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Theme } from '@/types/invitation';
+import { Theme, ThemeCustomization } from '@/types/invitation';
 import { ThemeCard } from './ThemeCard';
 import { Button } from '@/components/ui/button';
 import {
@@ -9,11 +9,14 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { cn } from '@/lib/utils';
+import { ThemeCustomizer } from './ThemeCustomizer';
 
 interface ThemeGalleryProps {
   themes: Theme[];
   selectedThemeId: string;
   onSelectTheme: (id: string) => void;
+  themeCustomization?: ThemeCustomization;
+  onCustomizationChange?: (customization: ThemeCustomization) => void;
 }
 
 const categories = [
@@ -25,7 +28,7 @@ const categories = [
   { id: 'minimalist', label: 'Minimalis' },
 ];
 
-export function ThemeGallery({ themes, selectedThemeId, onSelectTheme }: ThemeGalleryProps) {
+export function ThemeGallery({ themes, selectedThemeId, onSelectTheme, themeCustomization, onCustomizationChange }: ThemeGalleryProps) {
   const [activeCategory, setActiveCategory] = useState('all');
   const [previewTheme, setPreviewTheme] = useState<Theme | null>(null);
 
@@ -44,6 +47,17 @@ export function ThemeGallery({ themes, selectedThemeId, onSelectTheme }: ThemeGa
           Pilih tema yang sesuai dengan gaya acara Anda.
         </p>
       </div>
+
+      {/* Theme Customizer - Show when theme is selected */}
+      {selectedThemeId && onCustomizationChange && (
+        <div className="animate-slide-up" style={{ animationDelay: '50ms' }}>
+          <ThemeCustomizer
+            themeId={selectedThemeId}
+            customization={themeCustomization}
+            onCustomizationChange={onCustomizationChange}
+          />
+        </div>
+      )}
 
       {/* Category Filter */}
       <div className="flex flex-wrap gap-2 animate-slide-up overflow-x-auto pb-2" style={{ animationDelay: '100ms' }}>
@@ -93,8 +107,8 @@ export function ThemeGallery({ themes, selectedThemeId, onSelectTheme }: ThemeGa
               </div>
               <p className="text-sm sm:text-base text-muted-foreground">{previewTheme.description}</p>
               <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
-                <Button 
-                  variant="gold" 
+                <Button
+                  variant="gold"
                   className="flex-1"
                   onClick={() => {
                     onSelectTheme(previewTheme.id);
@@ -103,8 +117,8 @@ export function ThemeGallery({ themes, selectedThemeId, onSelectTheme }: ThemeGa
                 >
                   Pilih Tema Ini
                 </Button>
-                <Button 
-                  variant="outline" 
+                <Button
+                  variant="outline"
                   onClick={() => setPreviewTheme(null)}
                 >
                   Tutup
